@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Tareas Académicas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        .form-section, .list-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        input[type="text"] {
+            padding: 10px;
+            width: 70%;
+            margin-right: 10px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .task-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .task-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .task-item.completed .task-title {
+            text-decoration: line-through;
+            color: #888;
+        }
+        .task-title {
+            flex-grow: 1;
+            margin: 0 10px;
+        }
+        .task-actions button {
+            margin-left: 5px;
+        }
+        .btn-complete {
+            background-color: #28a745;
+        }
+        .btn-complete:hover {
+            background-color: #1e7e34;
+        }
+        .btn-delete {
+            background-color: #dc3545;
+        }
+        .btn-delete:hover {
+            background-color: #c82333;
+        }
+        .pending-tasks h2, .completed-tasks h2 {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Gestor de Tareas Académicas</h1>
+
+    <div class="form-section">
+        <h2>Agregar Nueva Tarea</h2>
+        <input type="text" id="taskInput" placeholder="Ingrese el título de la tarea">
+        <button id="addTaskBtn">Agregar Tarea</button>
+    </div>
+
+    <div class="list-section">
+        <h2>Tareas Pendientes</h2>
+        <ul id="pendingTasks" class="task-list"></ul>
+    </div>
+
+    <div class="list-section">
+        <h2>Tareas Completadas</h2>
+        <ul id="completedTasks" class="task-list"></ul>
+    </div>
+
+    <script>
+        const API_BASE = '/api/tareas';
+
+        // Elementos del DOM
+        const taskInput = document.getElementById('taskInput');
+        const addTaskBtn = document.getElementById('addTaskBtn');
+        const pendingTasksList = document.getElementById('pendingTasks');
+        const completedTasksList = document.getElementById('completedTasks');
+
+        // Cargar tareas al iniciar
+        document.addEventListener('DOMContentLoaded', loadTasks);
+
+        // Event listeners
+        addTaskBtn.addEventListener('click', addTask);
+        taskInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                addTask();
+            }
+        });
+
+        async function loadTasks() {
+            try {
+                const [pendingResponse, completedResponse] = await Promise.all([
+                    fetch(`${API_BASE}/pendientes`),
+                    fetch(`${API_BASE}`)
+                ]);
+
+                const pendingTasks = await pendingResponse.json();
+                const allTasks = await completedResponse.json();
+                const completedTasks = allTasks.filter(task => task.completada);
+
+                renderTaskList(pendingTasksList, pendingTasks, false);
+                renderTaskList(completedTasksList, completedTasks, true);
+            } catch (error) {
+                console.error('Error al cargar tareas:', error);
+                alert('Error al cargar las tareas. Por favor, inténtelo de nuevo.');
+            }
+        }
+
+        async function addTask() {
+            const titulo = taskInput.value.trim();
+            if (!titulo) {
+                alert('El título de la tarea no puede estar vacío');
+                return;
+            }
+
+            try {
+                const response = await fetch(API_BASE, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ titulo })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Error al agregar la tarea');
+                }
+
+                const nuevaTarea = await response.json();
+                taskInput.value = '';
+
+                // Agregar a la lista de pendientes
+                renderTaskItem(pendingTasksList, nuevaTarea, false);
+            } catch (error) {
+                console.error('Error al agregar tarea:', error);
+                alert('Error al agregar la tarea. Por favor, inténtelo de nuevo.');
+            }
+        }
+
+        async function completeTask(id) {
+            try {
+                const response = await fetch(`${API_BASE}/${id}/completar`, {
+                    method: 'PATCH'
+                });
+
+                if (!response.ok) {
+                    throw new Error('Error al completar la tarea');
+                }
+
+                const tareaActualizada = await response.json();
+                // Mover la tarea de pendientes a completadas
+                moveTaskBetweenLists(id, tareaActualizada);
+            } catch (error) {
+                console.error('Error al completar tarea:', error);
+                alert('Error al completar la tarea. Por favor, inténtelo de nuevo.');
+            }
+        }
+
+        async function deleteTask(id, listElement) {
+            try {
+                const response = await fetch(`${API_BASE}/${id}`, {
+                    method: 'DELETE'
+                });
+
+                if (!response.ok) {
+                    throw new Error('Error al eliminar la tarea');
+                }
+
+                // Eliminar de la lista visual
+                listElement.remove();
+            } catch (error) {
+                console.error('Error al eliminar tarea:', error);
+                alert('Error al eliminar la tarea. Por favor, inténtelo de nuevo.');
+            }
+        }
+
+        function renderTaskItem(listElement, tarea, isCompleted) {
+            const li = document.createElement('li');
+            li.className = 'task-item';
+            if (isCompleted) {
+                li.classList.add('completed');
+            }
+            li.dataset.id = tarea.id;
+
+            li.innerHTML = `
+                <span class="task-title">${tarea.titulo}</span>
+                <div class="task-actions">
+                    ${!isCompleted ? 
+                        `<button class="btn-complete" onclick="completeTask('${tarea.id}')">Completar</button>` : 
+                        ''}
+                    <button class="btn-delete" onclick="deleteTask('${tarea.id}', this.parentElement.parentElement)">Eliminar</button>
+                </div>
+            `;
+
+            listElement.appendChild(li);
+        }
+
+        function renderTaskList(listElement, tareas, isCompleted) {
+            listElement.innerHTML = '';
+            tareas.forEach(tarea => {
+                renderTaskItem(listElement, tarea, isCompleted);
+            });
+        }
+
+        function moveTaskBetweenLists(id, tareaActualizada) {
+            // Buscar el elemento en la lista actual
+            const currentList = tareaActualizada.completada ? 
+                pendingTasksList : completedTasksList;
+            const targetList = tareaActualizada.completada ? 
+                completedTasksList : pendingTasksList;
+
+            const taskElement = currentList.querySelector(`[data-id="${id}"]`);
+            if (taskElement) {
+                taskElement.remove();
+                renderTaskItem(targetList, tareaActualizada, tareaActualizada.completada);
+            }
+        }
+    </script>
+</body>
+</html>
