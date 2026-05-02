@@ -19,3 +19,5 @@ bin/
 logs/
 *.log
 .DS_Store
+GUION_VIDEO.md
+INFORME_TECNICO.docx

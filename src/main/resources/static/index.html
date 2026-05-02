@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -91,7 +92,7 @@
             background: #fff;
             font-size: 1rem;
             font-family: inherit;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
             transition: all 0.3s ease;
         }
 
@@ -178,8 +179,15 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .task-item:hover {
@@ -254,22 +262,25 @@
             display: none;
             width: 20px;
             height: 20px;
-            border: 3px solid rgba(255,255,255,0.3);
+            border: 3px solid rgba(255, 255, 255, 0.3);
             border-radius: 50%;
             border-top-color: #fff;
             animation: spin 1s ease-in-out infinite;
         }
 
         @keyframes spin {
-            to { transform: rotate(360deg); }
+            to {
+                transform: rotate(360deg);
+            }
         }
     </style>
 </head>
+
 <body>
     <div class="container">
         <header>
             <h1>AcademicFlow</h1>
-            <p>Gestiona tus tareas con arquitectura hexagonal y elegancia.</p>
+            <p>Gestiona tus tareas.</p>
         </header>
 
         <section class="glass-card">
@@ -382,7 +393,7 @@
                     const el = document.querySelector(`[data-id="${id}"]`);
                     el.style.opacity = '0';
                     el.style.transform = 'scale(0.8)';
-                    
+
                     setTimeout(() => {
                         el.remove();
                         renderTaskItem(completedTasksList, task, true);
@@ -401,7 +412,7 @@
                     const el = document.querySelector(`[data-id="${id}"]`);
                     el.style.opacity = '0';
                     el.style.transform = 'translateX(20px)';
-                    
+
                     setTimeout(() => {
                         el.remove();
                         updateCounters();
@@ -424,8 +435,8 @@
                     <span class="task-title">${task.titulo}</span>
                 </div>
                 <div class="task-actions">
-                    ${!isCompleted ? 
-                        `<button class="action-btn btn-complete" onclick="completeTask('${task.id}')" title="Completar">
+                    ${!isCompleted ?
+                    `<button class="action-btn btn-complete" onclick="completeTask('${task.id}')" title="Completar">
                             <i class="fas fa-check"></i>
                         </button>` : ''}
                     <button class="action-btn btn-delete" onclick="deleteTask('${task.id}')" title="Eliminar">
@@ -438,7 +449,7 @@
         }
 
         function renderTaskList(list, tasks, isCompleted) {
-            list.innerHTML = tasks.length === 0 ? 
+            list.innerHTML = tasks.length === 0 ?
                 `<div class="empty-state">No hay tareas ${isCompleted ? 'completadas' : 'pendientes'}</div>` : '';
             tasks.forEach(t => renderTaskItem(list, t, isCompleted));
         }
@@ -446,7 +457,7 @@
         function updateCounters() {
             pendingCount.innerText = pendingTasksList.querySelectorAll('.task-item').length;
             completedCount.innerText = completedTasksList.querySelectorAll('.task-item').length;
-            
+
             // Mostrar mensaje de vacío si es necesario
             checkEmpty(pendingTasksList, 'pendientes');
             checkEmpty(completedTasksList, 'completadas');
@@ -468,4 +479,5 @@
         }
     </script>
 </body>
+
 </html>
