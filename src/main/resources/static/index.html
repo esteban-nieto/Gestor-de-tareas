@@ -3,95 +3,309 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestor de Tareas Académicas</title>
+    <title>AcademicFlow | Gestión de Tareas</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --secondary: #ec4899;
+            --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
         }
-        h1 {
-            color: #333;
+
+        .container {
+            width: 100%;
+            max-width: 900px;
         }
-        .form-section, .list-section {
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Form Section */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: var(--shadow);
             margin-bottom: 30px;
-            padding: 20px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
+            transition: transform 0.3s ease;
         }
+
+        .input-group {
+            display: flex;
+            gap: 12px;
+        }
+
         input[type="text"] {
-            padding: 10px;
-            width: 70%;
-            margin-right: 10px;
+            flex-grow: 1;
+            padding: 16px 24px;
+            border-radius: 16px;
+            border: 2px solid transparent;
+            background: #fff;
+            font-size: 1rem;
+            font-family: inherit;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
         }
-        button {
-            padding: 10px 15px;
-            background-color: #007bff;
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .btn-add {
+            background: var(--primary);
             color: white;
             border: none;
-            border-radius: 3px;
+            padding: 0 30px;
+            border-radius: 16px;
+            font-weight: 600;
             cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
-        button:hover {
-            background-color: #0056b3;
+
+        .btn-add:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
         }
+
+        /* List Sections */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .column-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .column-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .badge {
+            background: #e2e8f0;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
         .task-list {
-            list-style-type: none;
-            padding: 0;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
         }
+
         .task-item {
+            background: #fff;
+            padding: 16px;
+            border-radius: 18px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px;
-            border-bottom: 1px solid #eee;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #f1f5f9;
+            animation: fadeIn 0.4s ease-out;
         }
-        .task-item.completed .task-title {
-            text-decoration: line-through;
-            color: #888;
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        .task-title {
+
+        .task-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .task-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
             flex-grow: 1;
-            margin: 0 10px;
         }
-        .task-actions button {
-            margin-left: 5px;
+
+        .task-title {
+            font-weight: 500;
+            color: var(--text-main);
         }
+
+        .completed .task-title {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+
         .btn-complete {
-            background-color: #28a745;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
         }
+
         .btn-complete:hover {
-            background-color: #1e7e34;
+            background: var(--success);
+            color: white;
         }
+
         .btn-delete {
-            background-color: #dc3545;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
         }
+
         .btn-delete:hover {
-            background-color: #c82333;
+            background: var(--danger);
+            color: white;
         }
-        .pending-tasks h2, .completed-tasks h2 {
-            margin-top: 0;
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* Loading Spinner */
+        .loader {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
         }
     </style>
 </head>
 <body>
-    <h1>Gestor de Tareas Académicas</h1>
+    <div class="container">
+        <header>
+            <h1>AcademicFlow</h1>
+            <p>Gestiona tus tareas con arquitectura hexagonal y elegancia.</p>
+        </header>
 
-    <div class="form-section">
-        <h2>Agregar Nueva Tarea</h2>
-        <input type="text" id="taskInput" placeholder="Ingrese el título de la tarea">
-        <button id="addTaskBtn">Agregar Tarea</button>
-    </div>
+        <section class="glass-card">
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="¿Qué tienes pendiente hoy?">
+                <button id="addTaskBtn" class="btn-add">
+                    <span class="loader" id="loader"></span>
+                    <i class="fas fa-plus" id="plusIcon"></i>
+                    Agregar Tarea
+                </button>
+            </div>
+        </section>
 
-    <div class="list-section">
-        <h2>Tareas Pendientes</h2>
-        <ul id="pendingTasks" class="task-list"></ul>
-    </div>
+        <main class="dashboard">
+            <!-- Columna Pendientes -->
+            <section class="glass-card">
+                <div class="column-header">
+                    <h2><i class="fas fa-clock" style="color: var(--primary)"></i> Pendientes</h2>
+                    <span id="pendingCount" class="badge">0</span>
+                </div>
+                <ul id="pendingTasks" class="task-list">
+                    <!-- Tareas se cargan aquí -->
+                </ul>
+            </section>
 
-    <div class="list-section">
-        <h2>Tareas Completadas</h2>
-        <ul id="completedTasks" class="task-list"></ul>
+            <!-- Columna Completadas -->
+            <section class="glass-card">
+                <div class="column-header">
+                    <h2><i class="fas fa-check-circle" style="color: var(--success)"></i> Completadas</h2>
+                    <span id="completedCount" class="badge">0</span>
+                </div>
+                <ul id="completedTasks" class="task-list">
+                    <!-- Tareas se cargan aquí -->
+                </ul>
+            </section>
+        </main>
     </div>
 
     <script>
@@ -102,6 +316,10 @@
         const addTaskBtn = document.getElementById('addTaskBtn');
         const pendingTasksList = document.getElementById('pendingTasks');
         const completedTasksList = document.getElementById('completedTasks');
+        const pendingCount = document.getElementById('pendingCount');
+        const completedCount = document.getElementById('completedCount');
+        const loader = document.getElementById('loader');
+        const plusIcon = document.getElementById('plusIcon');
 
         // Cargar tareas al iniciar
         document.addEventListener('DOMContentLoaded', loadTasks);
@@ -109,138 +327,144 @@
         // Event listeners
         addTaskBtn.addEventListener('click', addTask);
         taskInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                addTask();
-            }
+            if (e.key === 'Enter') addTask();
         });
 
         async function loadTasks() {
             try {
-                const [pendingResponse, completedResponse] = await Promise.all([
+                const [pendingResponse, allResponse] = await Promise.all([
                     fetch(`${API_BASE}/pendientes`),
                     fetch(`${API_BASE}`)
                 ]);
 
-                const pendingTasks = await pendingResponse.json();
-                const allTasks = await completedResponse.json();
-                const completedTasks = allTasks.filter(task => task.completada);
+                const pending = await pendingResponse.json();
+                const all = await allResponse.json();
+                const completed = all.filter(t => t.completada);
 
-                renderTaskList(pendingTasksList, pendingTasks, false);
-                renderTaskList(completedTasksList, completedTasks, true);
+                renderTaskList(pendingTasksList, pending, false);
+                renderTaskList(completedTasksList, completed, true);
+                updateCounters();
             } catch (error) {
-                console.error('Error al cargar tareas:', error);
-                alert('Error al cargar las tareas. Por favor, inténtelo de nuevo.');
+                console.error('Error:', error);
             }
         }
 
         async function addTask() {
             const titulo = taskInput.value.trim();
-            if (!titulo) {
-                alert('El título de la tarea no puede estar vacío');
-                return;
-            }
+            if (!titulo) return;
 
+            setLoading(true);
             try {
                 const response = await fetch(API_BASE, {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
+                    headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ titulo })
                 });
 
-                if (!response.ok) {
-                    throw new Error('Error al agregar la tarea');
+                if (response.ok) {
+                    const task = await response.json();
+                    taskInput.value = '';
+                    renderTaskItem(pendingTasksList, task, false);
+                    updateCounters();
                 }
-
-                const nuevaTarea = await response.json();
-                taskInput.value = '';
-
-                // Agregar a la lista de pendientes
-                renderTaskItem(pendingTasksList, nuevaTarea, false);
             } catch (error) {
-                console.error('Error al agregar tarea:', error);
-                alert('Error al agregar la tarea. Por favor, inténtelo de nuevo.');
+                console.error('Error:', error);
+            } finally {
+                setLoading(false);
             }
         }
 
         async function completeTask(id) {
             try {
-                const response = await fetch(`${API_BASE}/${id}/completar`, {
-                    method: 'PATCH'
-                });
-
-                if (!response.ok) {
-                    throw new Error('Error al completar la tarea');
+                const response = await fetch(`${API_BASE}/${id}/completar`, { method: 'PATCH' });
+                if (response.ok) {
+                    const task = await response.json();
+                    const el = document.querySelector(`[data-id="${id}"]`);
+                    el.style.opacity = '0';
+                    el.style.transform = 'scale(0.8)';
+                    
+                    setTimeout(() => {
+                        el.remove();
+                        renderTaskItem(completedTasksList, task, true);
+                        updateCounters();
+                    }, 300);
                 }
-
-                const tareaActualizada = await response.json();
-                // Mover la tarea de pendientes a completadas
-                moveTaskBetweenLists(id, tareaActualizada);
             } catch (error) {
-                console.error('Error al completar tarea:', error);
-                alert('Error al completar la tarea. Por favor, inténtelo de nuevo.');
+                console.error('Error:', error);
             }
         }
 
-        async function deleteTask(id, listElement) {
+        async function deleteTask(id) {
             try {
-                const response = await fetch(`${API_BASE}/${id}`, {
-                    method: 'DELETE'
-                });
-
-                if (!response.ok) {
-                    throw new Error('Error al eliminar la tarea');
+                const response = await fetch(`${API_BASE}/${id}`, { method: 'DELETE' });
+                if (response.ok) {
+                    const el = document.querySelector(`[data-id="${id}"]`);
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateX(20px)';
+                    
+                    setTimeout(() => {
+                        el.remove();
+                        updateCounters();
+                    }, 300);
                 }
-
-                // Eliminar de la lista visual
-                listElement.remove();
             } catch (error) {
-                console.error('Error al eliminar tarea:', error);
-                alert('Error al eliminar la tarea. Por favor, inténtelo de nuevo.');
+                console.error('Error:', error);
             }
         }
 
-        function renderTaskItem(listElement, tarea, isCompleted) {
+        function renderTaskItem(list, task, isCompleted) {
             const li = document.createElement('li');
-            li.className = 'task-item';
-            if (isCompleted) {
-                li.classList.add('completed');
-            }
-            li.dataset.id = tarea.id;
+            li.className = `task-item ${isCompleted ? 'completed' : ''}`;
+            li.dataset.id = task.id;
 
             li.innerHTML = `
-                <span class="task-title">${tarea.titulo}</span>
+                <div class="task-content">
+                    <i class="fas ${isCompleted ? 'fa-check-circle' : 'fa-circle-notch'} ${isCompleted ? 'text-success' : ''}" 
+                       style="color: ${isCompleted ? 'var(--success)' : '#cbd5e1'}"></i>
+                    <span class="task-title">${task.titulo}</span>
+                </div>
                 <div class="task-actions">
                     ${!isCompleted ? 
-                        `<button class="btn-complete" onclick="completeTask('${tarea.id}')">Completar</button>` : 
-                        ''}
-                    <button class="btn-delete" onclick="deleteTask('${tarea.id}', this.parentElement.parentElement)">Eliminar</button>
+                        `<button class="action-btn btn-complete" onclick="completeTask('${task.id}')" title="Completar">
+                            <i class="fas fa-check"></i>
+                        </button>` : ''}
+                    <button class="action-btn btn-delete" onclick="deleteTask('${task.id}')" title="Eliminar">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
                 </div>
             `;
 
-            listElement.appendChild(li);
+            list.prepend(li);
         }
 
-        function renderTaskList(listElement, tareas, isCompleted) {
-            listElement.innerHTML = '';
-            tareas.forEach(tarea => {
-                renderTaskItem(listElement, tarea, isCompleted);
-            });
+        function renderTaskList(list, tasks, isCompleted) {
+            list.innerHTML = tasks.length === 0 ? 
+                `<div class="empty-state">No hay tareas ${isCompleted ? 'completadas' : 'pendientes'}</div>` : '';
+            tasks.forEach(t => renderTaskItem(list, t, isCompleted));
         }
 
-        function moveTaskBetweenLists(id, tareaActualizada) {
-            // Buscar el elemento en la lista actual
-            const currentList = tareaActualizada.completada ? 
-                pendingTasksList : completedTasksList;
-            const targetList = tareaActualizada.completada ? 
-                completedTasksList : pendingTasksList;
+        function updateCounters() {
+            pendingCount.innerText = pendingTasksList.querySelectorAll('.task-item').length;
+            completedCount.innerText = completedTasksList.querySelectorAll('.task-item').length;
+            
+            // Mostrar mensaje de vacío si es necesario
+            checkEmpty(pendingTasksList, 'pendientes');
+            checkEmpty(completedTasksList, 'completadas');
+        }
 
-            const taskElement = currentList.querySelector(`[data-id="${id}"]`);
-            if (taskElement) {
-                taskElement.remove();
-                renderTaskItem(targetList, tareaActualizada, tareaActualizada.completada);
+        function checkEmpty(list, type) {
+            if (list.querySelectorAll('.task-item').length === 0) {
+                list.innerHTML = `<div class="empty-state">No hay tareas ${type}</div>`;
+            } else {
+                const empty = list.querySelector('.empty-state');
+                if (empty) empty.remove();
             }
+        }
+
+        function setLoading(state) {
+            addTaskBtn.disabled = state;
+            loader.style.display = state ? 'block' : 'none';
+            plusIcon.style.display = state ? 'none' : 'block';
         }
     </script>
 </body>
