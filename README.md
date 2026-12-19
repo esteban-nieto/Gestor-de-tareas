@@ -1,4 +1,15 @@
-# Gestor de Tareas Académicas - Arquitectura Hexagonal
+<h1 align="center">Gestor de Tareas Académicas</h1>
+<p align="center"><strong>API REST en Spring Boot con arquitectura hexagonal (puertos y adaptadores)</strong></p>
+
+<p align="center">
+  <a href="https://github.com/esteban-nieto/Gestor-de-tareas/actions/workflows/ci.yml"><img src="https://github.com/esteban-nieto/Gestor-de-tareas/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/Java%2017-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java 17">
+  <img src="https://img.shields.io/badge/Spring%20Boot%203.3-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot 3.3">
+  <img src="https://img.shields.io/badge/Maven-C71A36?style=flat-square&logo=apachemaven&logoColor=white" alt="Maven">
+  <img src="https://img.shields.io/badge/JUnit%205-25A162?style=flat-square&logo=junit5&logoColor=white" alt="JUnit 5">
+</p>
+
+---
 
 ## Descripción del Problema
 Esta aplicación permite gestionar tareas académicas de manera básica, cumpliendo con las siguientes funcionalidades mínimas:
@@ -144,3 +155,15 @@ Los adaptadores traducen entre los puertos y las tecnologías específicas de en
 3. **Validación en el Dominio:** Las reglas de negocio (título no vacío) se implementan en el servicio de dominio para asegurar que se cumplan sin importar el punto de entrada.
 
 4. **Respuesta HTTP Estándar:** Los endpoints siguen convenciones REST adecuadas con códigos de estado apropiados.
+
+## Pruebas
+
+Las pruebas unitarias cubren el modelo de dominio, los casos de uso y el repositorio en memoria. Se ejecutan en cada push con GitHub Actions.
+
+```bash
+mvn verify
+```
+
+## Contacto
+
+**Esteban Nieto** · [GitHub](https://github.com/esteban-nieto) · [LinkedIn](https://www.linkedin.com/in/esteban-nieto-84853234a)
