@@ -21,3 +21,5 @@ logs/
 .DS_Store
 GUION_VIDEO.md
 INFORME_TECNICO.docx
+# Temporales
+*.tmp

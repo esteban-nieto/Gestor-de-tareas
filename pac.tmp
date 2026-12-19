@@ -1,4 +1,0 @@
-package com.tareas.application.port.out;
-import com.itextpdf.kernel.xmp.impl.binding.Tarea;
-import java.util.List;
-import java.util.Optional;
