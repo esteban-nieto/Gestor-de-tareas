@@ -49,6 +49,7 @@
             --violeta: #5B4BDB;
             --violeta-hover: #4A3BC4;
             --verde: #0B7A57;
+            --verde-vivo: #3FC79A;
             --lavanda: #B1A7FF;
             --hoja: #F7F7FB;
             --blanco: #FFFFFF;
@@ -60,8 +61,8 @@
             --pendiente-fondo: #F6EAE1;
             --hecha-texto: #0A7352;
             --hecha-fondo: #E2EFEB;
-            --radio: 10px;
-            --radio-tarjeta: 16px;
+            --panal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66v34M28 0v34L0 50v34l28 16 28-16V50L28 34' fill='none' stroke='%23B1A7FF' stroke-opacity='.16' stroke-width='1.5'/%3E%3C/svg%3E");
+            --curva: cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         * {
@@ -77,6 +78,8 @@
             background: var(--hoja);
             color: var(--medianoche);
             min-height: 100vh;
+            display: grid;
+            grid-template-columns: 96px 1fr;
         }
 
         h1,
@@ -101,151 +104,197 @@
             flex-shrink: 0;
         }
 
-        .barra {
-            background: var(--blanco);
-            border-bottom: 1px solid var(--borde);
+        /* Riel lateral */
+        .riel {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            background: var(--medianoche) var(--panal);
+            color: var(--blanco);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 28px;
+            padding: 24px 0;
         }
 
-        .barra-contenido,
-        .container {
-            width: 100%;
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 0 20px;
+        .riel .marca svg {
+            width: 52px;
+            height: 52px;
+            display: block;
         }
 
-        .barra-contenido {
+        .marca-nombre {
+            font-family: 'Outfit', system-ui, sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+        }
+
+        .marca-lema {
+            margin-top: auto;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            color: #CFCBF2;
+            font-size: 0.8125rem;
+            letter-spacing: 0.04em;
+        }
+
+        .marca-lema::before {
+            content: '';
+            display: inline-block;
+            width: 2px;
+            height: 32px;
+            margin-bottom: 12px;
+            background: var(--lavanda);
+            vertical-align: middle;
+        }
+
+        /* Área principal */
+        .escritorio {
+            min-width: 0;
+            padding: 36px 40px 56px;
+            max-width: 1320px;
+        }
+
+        .encabezado {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .antetitulo {
+            font-size: 0.8125rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--violeta);
+        }
+
+        .titulo-pagina {
+            font-size: 2.75rem;
+            line-height: 1.05;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .fecha {
+            color: var(--lapiz);
+            font-size: 0.9375rem;
+        }
+
+        .fecha::first-letter {
+            text-transform: uppercase;
+        }
+
+        .aviso-error {
             display: flex;
             align-items: center;
-            gap: 12px;
-            min-height: 72px;
+            gap: 10px;
+            background: #F8E5EB;
+            color: var(--vencida);
+            border-left: 4px solid var(--vencida);
+            border-radius: 4px 12px 12px 4px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-weight: 500;
         }
 
-        .marca {
+        .aviso-error[hidden] {
+            display: none;
+        }
+
+        .tablero {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 280px;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .columna {
+            background: var(--suave);
+            border-radius: 22px;
+            padding: 14px;
+            min-height: 360px;
+        }
+
+        .column-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 8px 14px;
+        }
+
+        .column-header h2 {
+            font-size: 1.125rem;
+            font-weight: 700;
             display: flex;
             align-items: center;
             gap: 10px;
         }
 
-        .marca svg {
-            width: 40px;
-            height: 40px;
+        .forma {
+            width: 14px;
+            height: 14px;
         }
 
-        .marca-nombre {
-            font-family: 'Outfit', system-ui, sans-serif;
-            font-size: 1.375rem;
-            font-weight: 700;
-            letter-spacing: -0.01em;
-        }
-
-        .marca-lema {
-            margin-left: auto;
-            color: var(--lapiz);
-            font-size: 0.875rem;
-        }
-
-        .container {
-            padding-top: 32px;
-            padding-bottom: 48px;
-        }
-
-        .titulo-pagina {
-            font-size: 2rem;
-            line-height: 38px;
-            font-weight: 700;
-            margin-bottom: 20px;
-        }
-
-        .resumen {
-            background: var(--medianoche);
-            color: var(--blanco);
-            border-radius: var(--radio-tarjeta);
-            padding: 24px;
-            margin-bottom: 20px;
-            display: grid;
-            gap: 14px;
-        }
-
-        .resumen-fila {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .resumen .cifra {
-            font-size: 2.5rem;
-            line-height: 1;
-            font-weight: 700;
-        }
-
-        .resumen .cifra small {
-            font-size: 1rem;
-            font-weight: 500;
-            color: #CFCBF2;
-        }
-
-        .chip-lavanda {
-            background: var(--lavanda);
-            color: var(--medianoche);
-            border-radius: 999px;
-            padding: 4px 12px;
-            font-size: 0.8125rem;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        .progreso {
-            height: 10px;
-            background: rgba(255, 255, 255, 0.14);
-            border-radius: 999px;
-            overflow: hidden;
-        }
-
-        .progreso span {
-            display: block;
-            height: 100%;
-            width: 0;
-            background: #3FC79A;
-            border-radius: 999px;
-            transition: width 0.3s ease;
-        }
-
-        .tarjeta {
+        .badge {
+            min-width: 30px;
+            text-align: center;
             background: var(--blanco);
-            border: 1px solid var(--borde);
-            border-radius: var(--radio-tarjeta);
-            padding: 24px;
-            margin-bottom: 20px;
+            color: var(--medianoche);
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-family: 'Outfit', system-ui, sans-serif;
+            font-size: 0.9375rem;
+            font-weight: 700;
+        }
+
+        /* Tarjeta para agregar */
+        .nueva {
+            background: var(--blanco);
+            border: 2px dashed #C9C6DE;
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 12px;
+            transition: border-color 0.2s ease;
+        }
+
+        .nueva:focus-within {
+            border-color: var(--violeta);
+            border-style: solid;
         }
 
         .etiqueta-campo {
-            display: block;
-            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8125rem;
             font-weight: 700;
-            margin-bottom: 6px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--violeta);
+            margin-bottom: 8px;
         }
 
         .input-group {
             display: flex;
-            align-items: flex-start;
-            gap: 12px;
-        }
-
-        .campo {
-            flex-grow: 1;
-            min-width: 0;
+            flex-direction: column;
+            gap: 10px;
         }
 
         input[type="text"] {
             width: 100%;
-            height: 48px;
-            padding: 0 14px;
-            border-radius: var(--radio);
+            height: 46px;
+            padding: 0 12px;
+            border-radius: 10px;
             border: 1px solid #C9C6DE;
-            background: var(--blanco);
+            background: var(--hoja);
             color: var(--medianoche);
             font: 400 1rem 'DM Sans', system-ui, sans-serif;
         }
@@ -257,6 +306,7 @@
         input[type="text"]:focus {
             outline: none;
             border-color: var(--violeta);
+            background: var(--blanco);
             box-shadow: 0 0 0 3px rgba(91, 75, 219, 0.2);
         }
 
@@ -272,23 +322,28 @@
         }
 
         .btn-add {
-            height: 48px;
+            height: 46px;
             background: var(--violeta);
             color: var(--blanco);
             border: none;
-            padding: 0 20px;
-            border-radius: var(--radio);
+            padding: 0 18px;
+            border-radius: 10px;
             font: 700 1rem 'DM Sans', system-ui, sans-serif;
             cursor: pointer;
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
             white-space: nowrap;
-            transition: background 0.2s ease;
+            transition: background 0.2s ease, transform 0.15s ease;
         }
 
         .btn-add:hover {
             background: var(--violeta-hover);
+        }
+
+        .btn-add:active {
+            transform: translateY(1px);
         }
 
         .btn-add:disabled {
@@ -296,76 +351,7 @@
             cursor: progress;
         }
 
-        .aviso-error {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: #F8E5EB;
-            color: var(--vencida);
-            border-radius: var(--radio);
-            padding: 12px 16px;
-            margin-bottom: 20px;
-            font-weight: 500;
-        }
-
-        .aviso-error[hidden] {
-            display: none;
-        }
-
-        .dashboard {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        .dashboard .tarjeta {
-            margin-bottom: 0;
-        }
-
-        @media (max-width: 768px) {
-            .dashboard {
-                grid-template-columns: 1fr;
-            }
-
-            .marca-lema {
-                display: none;
-            }
-
-            .input-group {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .btn-add {
-                justify-content: center;
-            }
-        }
-
-        .column-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 16px;
-        }
-
-        .column-header h2 {
-            font-size: 1.375rem;
-            line-height: 28px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .badge {
-            background: var(--suave);
-            color: var(--medianoche);
-            padding: 4px 12px;
-            border-radius: 999px;
-            font-size: 0.8125rem;
-            font-weight: 700;
-        }
-
+        /* Tarjetas de tarea */
         .task-list {
             list-style: none;
             display: flex;
@@ -375,38 +361,46 @@
 
         .task-item {
             background: var(--blanco);
-            padding: 12px 12px 12px 16px;
-            border-radius: 12px;
-            border: 1px solid var(--borde);
-            display: flex;
-            justify-content: space-between;
+            padding: 12px 10px 12px 6px;
+            border-radius: 14px;
+            box-shadow: 0 1px 0 rgba(30, 26, 77, 0.06), 0 6px 16px -10px rgba(30, 26, 77, 0.35);
+            display: grid;
+            grid-template-columns: 14px 40px minmax(0, 1fr) auto;
             align-items: center;
-            gap: 12px;
-            transition: opacity 0.3s ease, transform 0.3s ease;
-            animation: fadeIn 0.3s ease-out;
+            gap: 8px;
+            transition: opacity 0.3s ease, transform 0.35s ease, box-shadow 0.2s ease;
+            animation: entrar 0.3s ease-out;
         }
 
-        @keyframes fadeIn {
+        .task-item:hover {
+            transform: translateY(-2px) rotate(-0.4deg);
+            box-shadow: 0 1px 0 rgba(30, 26, 77, 0.06), 0 14px 24px -14px rgba(30, 26, 77, 0.45);
+        }
+
+        @keyframes entrar {
             from {
                 opacity: 0;
-                transform: translateY(6px);
+                transform: translateY(8px) scale(0.98);
             }
 
             to {
                 opacity: 1;
-                transform: translateY(0);
+                transform: none;
             }
         }
 
-        .task-item:hover {
-            border-color: #C9C6DE;
+        .agarre {
+            width: 14px;
+            height: 22px;
+            color: #C9C6DE;
+            cursor: grab;
         }
 
         .task-content {
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            gap: 6px;
+            gap: 4px;
             min-width: 0;
         }
 
@@ -417,6 +411,8 @@
 
         .completed .task-title {
             text-decoration: line-through;
+            text-decoration-color: var(--verde);
+            text-decoration-thickness: 2px;
             color: var(--lapiz);
         }
 
@@ -424,10 +420,11 @@
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            border-radius: 999px;
-            padding: 2px 10px;
-            font-size: 0.8125rem;
+            border-radius: 6px;
+            padding: 1px 8px;
+            font-size: 0.75rem;
             font-weight: 700;
+            letter-spacing: 0.02em;
         }
 
         .estado-pendiente {
@@ -440,41 +437,214 @@
             color: var(--hecha-texto);
         }
 
-        .task-actions {
-            display: flex;
-            gap: 8px;
+        /* Botón hexagonal para marcar como hecha */
+        .check-hex {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: none;
+            padding: 0;
+            cursor: pointer;
+            color: var(--violeta);
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+        }
+
+        .check-hex svg {
+            width: 34px;
+            height: 34px;
+            overflow: visible;
+        }
+
+        .check-hex .hex {
+            fill: var(--blanco);
+            stroke: currentColor;
+            stroke-width: 3;
+            transition: fill 0.25s ease, stroke 0.25s ease, transform 0.35s var(--curva);
+            transform-origin: center;
+            transform-box: fill-box;
+        }
+
+        .check-hex .palomita {
+            fill: none;
+            stroke: var(--blanco);
+            stroke-width: 6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 40;
+            stroke-dashoffset: 40;
+            transition: stroke-dashoffset 0.3s ease 0.1s;
+        }
+
+        .check-hex:hover .hex {
+            fill: var(--suave);
+        }
+
+        .check-hex:hover .palomita {
+            stroke: var(--violeta);
+            stroke-dashoffset: 0;
+            opacity: 0.45;
+        }
+
+        .marcando .check-hex .hex,
+        .check-hex.hecho .hex {
+            fill: var(--verde);
+            stroke: var(--verde);
+        }
+
+        .marcando .check-hex .hex {
+            transform: scale(1.18) rotate(30deg);
+        }
+
+        .marcando .check-hex .palomita,
+        .check-hex.hecho .palomita {
+            stroke: var(--blanco);
+            stroke-dashoffset: 0;
+            opacity: 1;
+        }
+
+        .check-hex.hecho {
+            cursor: default;
+        }
+
+        .task-item.marcando,
+        .task-item.marcando:hover {
+            box-shadow: 0 0 0 2px var(--verde-vivo), 0 10px 24px -12px rgba(11, 122, 87, 0.6);
         }
 
         .action-btn {
-            width: 44px;
-            height: 44px;
-            border-radius: var(--radio);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
             border: none;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            background: var(--suave);
-            color: var(--medianoche);
+            background: transparent;
+            color: var(--lapiz);
             transition: background 0.2s ease, color 0.2s ease;
         }
 
-        .btn-complete:hover {
-            background: var(--verde);
-            color: var(--blanco);
-        }
-
         .btn-delete:hover {
-            background: var(--vencida);
-            color: var(--blanco);
+            background: #F8E5EB;
+            color: var(--vencida);
         }
 
         .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
             text-align: center;
-            padding: 32px 16px;
+            padding: 28px 16px;
             color: var(--lapiz);
-            border: 2px dashed var(--borde);
-            border-radius: 12px;
+            border: 2px dashed #D3D0E6;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .empty-state svg {
+            width: 44px;
+            height: 44px;
+        }
+
+        /* Panel de progreso */
+        .panel-progreso {
+            position: sticky;
+            top: 24px;
+            background: var(--medianoche) var(--panal);
+            color: var(--blanco);
+            border-radius: 22px;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 14px;
+        }
+
+        .panel-progreso h2 {
+            font-size: 0.8125rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--lavanda);
+        }
+
+        .anillo {
+            position: relative;
+            width: 168px;
+            height: 168px;
+        }
+
+        .anillo svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .anillo .pista {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.12);
+            stroke-width: 12;
+        }
+
+        .anillo .avance {
+            fill: none;
+            stroke: var(--verde-vivo);
+            stroke-width: 12;
+            stroke-linecap: round;
+            stroke-dasharray: 427.26;
+            stroke-dashoffset: 427.26;
+            transition: stroke-dashoffset 0.6s var(--curva);
+        }
+
+        .anillo-centro {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-content: center;
+            font-family: 'Outfit', system-ui, sans-serif;
+        }
+
+        .anillo-centro strong {
+            font-size: 2.5rem;
+            line-height: 1;
+            font-weight: 700;
+        }
+
+        .anillo-centro span {
+            font-size: 0.8125rem;
+            color: #CFCBF2;
+        }
+
+        .cifra {
+            font-size: 1.375rem;
+            font-weight: 700;
+        }
+
+        .cifra small {
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: #CFCBF2;
+        }
+
+        .chip-lavanda {
+            background: var(--lavanda);
+            color: var(--medianoche);
+            border-radius: 999px;
+            padding: 4px 14px;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .consejo {
+            font-size: 0.8125rem;
+            color: #CFCBF2;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            padding-top: 14px;
         }
 
         .loader {
@@ -493,43 +663,145 @@
             }
         }
 
+        @media (max-width: 1120px) {
+            .tablero {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .panel-progreso {
+                position: static;
+                grid-column: 1 / -1;
+                grid-row: 1;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                text-align: left;
+                gap: 20px;
+            }
+
+            .panel-progreso h2 {
+                width: 100%;
+                text-align: center;
+            }
+
+            .anillo {
+                width: 128px;
+                height: 128px;
+            }
+
+            .anillo-centro strong {
+                font-size: 2rem;
+            }
+
+            .consejo {
+                display: none;
+            }
+        }
+
+        @media (max-width: 760px) {
+            body {
+                grid-template-columns: 1fr;
+            }
+
+            .riel {
+                position: static;
+                height: auto;
+                flex-direction: row;
+                padding: 12px 20px;
+                gap: 12px;
+            }
+
+            .riel .marca svg {
+                width: 40px;
+                height: 40px;
+            }
+
+            .marca-nombre,
+            .marca-lema {
+                writing-mode: horizontal-tb;
+                transform: none;
+            }
+
+            .marca-lema {
+                margin: 0 0 0 auto;
+            }
+
+            .marca-lema::before {
+                display: none;
+            }
+
+            .escritorio {
+                padding: 24px 16px 40px;
+            }
+
+            .titulo-pagina {
+                font-size: 2.125rem;
+            }
+
+            .tablero {
+                grid-template-columns: 1fr;
+            }
+
+            .columna {
+                min-height: 0;
+            }
+
+            .panel-progreso {
+                justify-content: flex-start;
+            }
+
+            .panel-progreso h2 {
+                text-align: left;
+            }
+
+            .anillo {
+                width: 112px;
+                height: 112px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .marca-lema {
+                display: none;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             * {
                 animation-duration: 0.01ms !important;
                 transition-duration: 0.01ms !important;
+            }
+
+            .task-item:hover {
+                transform: none;
             }
         }
     </style>
 </head>
 
 <body>
-    <header class="barra">
-        <div class="barra-contenido">
-            <div class="marca">
-                <svg viewBox="0 0 64 64" aria-hidden="true">
-                    <polygon points="32,4 56.25,18 56.25,46 32,60 7.75,46 7.75,18" fill="#5B4BDB" stroke="#5B4BDB"
-                        stroke-width="2" stroke-linejoin="round" />
-                    <path d="M21 33l7 7 15-15" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"
-                        stroke-linejoin="round" />
-                    <circle cx="45" cy="44" r="3.5" fill="#B1A7FF" />
-                </svg>
-                <span class="marca-nombre">AcademicFlow</span>
-            </div>
-            <p class="marca-lema">Cada entrega, en su lugar.</p>
+    <aside class="riel" aria-label="AcademicFlow">
+        <div class="marca">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+                <polygon points="32,4 56.25,18 56.25,46 32,60 7.75,46 7.75,18" fill="#B1A7FF" stroke="#B1A7FF"
+                    stroke-width="2" stroke-linejoin="round" />
+                <path d="M21 33l7 7 15-15" fill="none" stroke="#1E1A4D" stroke-width="5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                <circle cx="45" cy="44" r="3.5" fill="#FFFFFF" />
+            </svg>
         </div>
-    </header>
+        <span class="marca-nombre">AcademicFlow</span>
+        <p class="marca-lema">Cada entrega, en su lugar.</p>
+    </aside>
 
-    <div class="container">
-        <h1 class="titulo-pagina">Mis tareas</h1>
-
-        <section class="resumen" aria-label="Resumen">
-            <div class="resumen-fila">
-                <p class="cifra"><span id="completadasResumen">0</span> <small>de <span id="totalResumen">0</span>
-                        completadas</small></p>
-                <span class="chip-lavanda" id="pendientesResumen">0 pendientes</span>
+    <div class="escritorio">
+        <header class="encabezado">
+            <div>
+                <p class="antetitulo">Tablero de estudio</p>
+                <h1 class="titulo-pagina">Mis tareas</h1>
             </div>
-            <div class="progreso" aria-hidden="true"><span id="barraProgreso"></span></div>
-        </section>
+            <p class="fecha" id="fechaHoy"></p>
+        </header>
 
         <div id="avisoError" class="aviso-error" role="alert" hidden>
             <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
@@ -539,45 +811,49 @@
             <span id="avisoTexto"></span>
         </div>
 
-        <section class="tarjeta">
-            <label class="etiqueta-campo" for="taskInput">Nueva tarea</label>
-            <div class="input-group">
-                <div class="campo">
-                    <input type="text" id="taskInput" placeholder="Ej.: Taller de integrales, ejercicios 4 al 12"
-                        aria-describedby="taskError">
-                    <p id="taskError" class="mensaje-campo" hidden>La tarea necesita un título.</p>
-                </div>
-                <button id="addTaskBtn" class="btn-add">
-                    <span class="loader" id="loader"></span>
-                    <svg class="icono" id="plusIcon" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 5v14M5 12h14" />
-                    </svg>
-                    Registrar tarea
-                </button>
-            </div>
-        </section>
-
-        <main class="dashboard">
-            <section class="tarjeta" aria-labelledby="tituloPendientes">
+        <main class="tablero">
+            <section class="columna" aria-labelledby="tituloPendientes">
                 <div class="column-header">
                     <h2 id="tituloPendientes">
-                        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--pendiente-texto)">
-                            <circle cx="12" cy="12" r="9" />
-                            <path d="M12 7v5l3 2" />
+                        <svg class="forma" viewBox="0 0 14 14" aria-hidden="true">
+                            <path d="M7 1.5 13 12.5H1Z" fill="#A94E08" />
                         </svg>
                         Pendientes
                     </h2>
                     <span id="pendingCount" class="badge">0</span>
                 </div>
+
+                <div class="nueva">
+                    <label class="etiqueta-campo" for="taskInput">
+                        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px">
+                            <path d="M12 5v14M5 12h14" />
+                        </svg>
+                        Nueva tarea
+                    </label>
+                    <div class="input-group">
+                        <div class="campo">
+                            <input type="text" id="taskInput" placeholder="Ej.: Taller de integrales, ejercicios 4 al 12"
+                                aria-describedby="taskError">
+                            <p id="taskError" class="mensaje-campo" hidden>La tarea necesita un título.</p>
+                        </div>
+                        <button id="addTaskBtn" class="btn-add">
+                            <span class="loader" id="loader"></span>
+                            <svg class="icono" id="plusIcon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 5v14M5 12h14" />
+                            </svg>
+                            Registrar tarea
+                        </button>
+                    </div>
+                </div>
+
                 <ul id="pendingTasks" class="task-list"></ul>
             </section>
 
-            <section class="tarjeta" aria-labelledby="tituloCompletadas">
+            <section class="columna" aria-labelledby="tituloCompletadas">
                 <div class="column-header">
                     <h2 id="tituloCompletadas">
-                        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--verde)">
-                            <circle cx="12" cy="12" r="9" />
-                            <path d="M8 12l3 3 5-6" />
+                        <svg class="forma" viewBox="0 0 14 14" aria-hidden="true">
+                            <rect x="1.5" y="1.5" width="11" height="11" rx="1.5" fill="#0B7A57" />
                         </svg>
                         Completadas
                     </h2>
@@ -585,11 +861,32 @@
                 </div>
                 <ul id="completedTasks" class="task-list"></ul>
             </section>
+
+            <section class="panel-progreso" aria-label="Resumen">
+                <h2>Tu avance</h2>
+                <div class="anillo">
+                    <svg viewBox="0 0 160 160" aria-hidden="true">
+                        <circle class="pista" cx="80" cy="80" r="68" />
+                        <circle class="avance" id="anilloAvance" cx="80" cy="80" r="68" />
+                    </svg>
+                    <div class="anillo-centro" aria-hidden="true">
+                        <strong id="porcentajeResumen">0%</strong>
+                        <span>hecho</span>
+                    </div>
+                </div>
+                <div>
+                    <p class="cifra"><span id="completadasResumen">0</span> <small>de <span id="totalResumen">0</span>
+                            completadas</small></p>
+                    <p style="margin-top:8px"><span class="chip-lavanda" id="pendientesResumen">0 pendientes</span></p>
+                </div>
+                <p class="consejo">Marca el hexágono de cada tarea cuando la entregues.</p>
+            </section>
         </main>
     </div>
 
     <script>
         const API_BASE = '/api/tareas';
+        const CIRCUNFERENCIA = 427.26;
 
         const taskInput = document.getElementById('taskInput');
         const addTaskBtn = document.getElementById('addTaskBtn');
@@ -603,9 +900,15 @@
         const avisoError = document.getElementById('avisoError');
         const avisoTexto = document.getElementById('avisoTexto');
 
-        const ICONO_COMPLETAR = '<svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+        const HEXAGONO = '<svg viewBox="0 0 34 34" aria-hidden="true"><polygon class="hex" points="17,2 30,9.5 30,24.5 17,32 4,24.5 4,9.5" stroke-linejoin="round"/><path class="palomita" d="M11 17.5l4 4 8-9"/></svg>';
+        const AGARRE = '<svg class="agarre" viewBox="0 0 14 22" aria-hidden="true" fill="currentColor"><circle cx="4" cy="5" r="1.6"/><circle cx="10" cy="5" r="1.6"/><circle cx="4" cy="11" r="1.6"/><circle cx="10" cy="11" r="1.6"/><circle cx="4" cy="17" r="1.6"/><circle cx="10" cy="17" r="1.6"/></svg>';
         const ICONO_ELIMINAR = '<svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+        const ILUSTRACION_VACIA = '<svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#B1A7FF" stroke-width="2.5" stroke-linejoin="round"><polygon points="22,3 38.5,12.5 38.5,31.5 22,41 5.5,31.5 5.5,12.5"/><path d="M15 22h14" stroke-linecap="round"/></svg>';
         const SIN_CONEXION = 'No pudimos conectar con el servidor. Revisa que esté encendido e intenta de nuevo.';
+
+        document.getElementById('fechaHoy').textContent = new Date().toLocaleDateString('es-CO', {
+            weekday: 'long', day: 'numeric', month: 'long'
+        });
 
         document.addEventListener('DOMContentLoaded', loadTasks);
 
@@ -675,14 +978,17 @@
                 if (response.ok) {
                     const task = await response.json();
                     const el = document.querySelector(`[data-id="${id}"]`);
-                    el.style.opacity = '0';
-                    el.style.transform = 'scale(0.96)';
+                    el.classList.add('marcando');
 
+                    setTimeout(() => {
+                        el.style.opacity = '0';
+                        el.style.transform = 'translateX(24px)';
+                    }, 380);
                     setTimeout(() => {
                         el.remove();
                         renderTaskItem(completedTasksList, task, true);
                         updateCounters();
-                    }, 300);
+                    }, 680);
                 }
             } catch (error) {
                 console.error('Error:', error);
@@ -696,7 +1002,7 @@
                 if (response.ok) {
                     const el = document.querySelector(`[data-id="${id}"]`);
                     el.style.opacity = '0';
-                    el.style.transform = 'translateX(12px)';
+                    el.style.transform = 'scale(0.94)';
 
                     setTimeout(() => {
                         el.remove();
@@ -715,20 +1021,21 @@
             li.dataset.id = task.id;
 
             li.innerHTML = `
+                ${AGARRE}
+                ${isCompleted
+                    ? `<span class="check-hex hecho">${HEXAGONO}</span>`
+                    : `<button class="check-hex btn-complete" title="Marcar como hecha">${HEXAGONO}</button>`}
                 <div class="task-content">
                     <span class="task-title"></span>
                     ${isCompleted
                     ? '<span class="estado estado-hecha"><span aria-hidden="true">■</span> Hecha</span>'
                     : '<span class="estado estado-pendiente"><span aria-hidden="true">▲</span> Pendiente</span>'}
                 </div>
-                <div class="task-actions">
-                    ${!isCompleted ? `<button class="action-btn btn-complete" title="Marcar como hecha">${ICONO_COMPLETAR}</button>` : ''}
-                    <button class="action-btn btn-delete" title="Eliminar">${ICONO_ELIMINAR}</button>
-                </div>
+                <button class="action-btn btn-delete" title="Eliminar">${ICONO_ELIMINAR}</button>
             `;
             // El título lo escribe el usuario: va como texto, nunca como HTML.
             li.querySelector('.task-title').textContent = task.titulo;
-            li.querySelectorAll('.action-btn').forEach(btn => btn.setAttribute('aria-label', `${btn.title}: ${task.titulo}`));
+            li.querySelectorAll('button[title]').forEach(btn => btn.setAttribute('aria-label', `${btn.title}: ${task.titulo}`));
             li.querySelector('.btn-complete')?.addEventListener('click', () => completeTask(task.id));
             li.querySelector('.btn-delete').addEventListener('click', () => deleteTask(task.id));
 
@@ -744,13 +1051,15 @@
             const pendientes = pendingTasksList.querySelectorAll('.task-item').length;
             const hechas = completedTasksList.querySelectorAll('.task-item').length;
             const total = pendientes + hechas;
+            const avance = total ? hechas / total : 0;
             pendingCount.innerText = pendientes;
             completedCount.innerText = hechas;
 
             document.getElementById('completadasResumen').innerText = hechas;
             document.getElementById('totalResumen').innerText = total;
             document.getElementById('pendientesResumen').innerText = pendientes === 1 ? '1 pendiente' : `${pendientes} pendientes`;
-            document.getElementById('barraProgreso').style.width = total ? `${(100 * hechas) / total}%` : '0';
+            document.getElementById('porcentajeResumen').innerText = `${Math.round(avance * 100)}%`;
+            document.getElementById('anilloAvance').style.strokeDashoffset = CIRCUNFERENCIA * (1 - avance);
 
             checkEmpty(pendingTasksList, 'Nada pendiente por ahora.');
             checkEmpty(completedTasksList, 'Aún no has completado tareas.');
@@ -758,7 +1067,7 @@
 
         function checkEmpty(list, mensaje) {
             if (list.querySelectorAll('.task-item').length === 0) {
-                list.innerHTML = `<li class="empty-state">${mensaje}</li>`;
+                list.innerHTML = `<li class="empty-state">${ILUSTRACION_VACIA}<span>${mensaje}</span></li>`;
             } else {
                 const empty = list.querySelector('.empty-state');
                 if (empty) empty.remove();
