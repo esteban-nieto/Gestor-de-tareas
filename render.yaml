@@ -1,0 +1,11 @@
+# Despliegue de prueba en Render (plan gratis). La base SQLite vive en /tmp y se reinicia con cada arranque.
+services:
+  - type: web
+    name: gestor-de-tareas
+    runtime: docker
+    plan: free
+    region: virginia
+    healthCheckPath: /
+    envVars:
+      - key: PORT
+        value: "8080"
