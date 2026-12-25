@@ -766,6 +766,48 @@
             }
         }
 
+        /* Ajustes de lectura y toque */
+        .task-item {
+            grid-template-columns: 44px minmax(0, 1fr) auto;
+            padding-left: 10px;
+        }
+
+        .agarre {
+            display: none;
+        }
+
+        .check-hex,
+        .action-btn {
+            width: 44px;
+            height: 44px;
+        }
+
+        .check-hex:focus-visible,
+        .action-btn:focus-visible {
+            outline: 3px solid var(--violeta);
+            outline-offset: 2px;
+        }
+
+        .completed .task-title {
+            text-decoration-color: rgba(11, 122, 87, 0.55);
+            text-decoration-thickness: 1.5px;
+        }
+
+        .estado {
+            font-size: 0.8125rem;
+            padding: 2px 8px;
+        }
+
+        .panel-progreso.vacio .cifra,
+        .panel-progreso.vacio .chip-lavanda {
+            display: none;
+        }
+
+        .panel-progreso.vacio .consejo {
+            display: block;
+            max-width: 26ch;
+        }
+
         @media (prefers-reduced-motion: reduce) {
             * {
                 animation-duration: 0.01ms !important;
@@ -1060,6 +1102,7 @@
             document.getElementById('pendientesResumen').innerText = pendientes === 1 ? '1 pendiente' : `${pendientes} pendientes`;
             document.getElementById('porcentajeResumen').innerText = `${Math.round(avance * 100)}%`;
             document.getElementById('anilloAvance').style.strokeDashoffset = CIRCUNFERENCIA * (1 - avance);
+            document.querySelector('.panel-progreso').classList.toggle('vacio', total === 0);
 
             checkEmpty(pendingTasksList, 'Nada pendiente por ahora.');
             checkEmpty(completedTasksList, 'Aún no has completado tareas.');
