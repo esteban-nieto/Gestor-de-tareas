@@ -33,17 +33,15 @@ taskInput.addEventListener('input', () => mostrarErrorCampo(false));
 
 async function loadTasks() {
     try {
-        const [pendingResponse, allResponse] = await Promise.all([
-            fetch(`${API_BASE}/pendientes`),
-            fetch(`${API_BASE}`)
-        ]);
+        const response = await fetch(API_BASE);
+        if (!response.ok) {
+            mostrarAviso(await mensajeDeError(response, 'No pudimos cargar tus tareas.'));
+            return;
+        }
+        const tareas = await response.json();
 
-        const pending = await pendingResponse.json();
-        const all = await allResponse.json();
-        const completed = all.filter(t => t.completada);
-
-        renderTaskList(pendingTasksList, pending, false);
-        renderTaskList(completedTasksList, completed, true);
+        renderTaskList(pendingTasksList, tareas.filter(t => !t.completada), false);
+        renderTaskList(completedTasksList, tareas.filter(t => t.completada), true);
         updateCounters();
         mostrarAviso(null);
     } catch (error) {
@@ -53,6 +51,7 @@ async function loadTasks() {
 }
 
 async function addTask() {
+    if (addTaskBtn.disabled) return;
     const titulo = taskInput.value.trim();
     if (!titulo) {
         mostrarErrorCampo(true);
@@ -75,7 +74,7 @@ async function addTask() {
             updateCounters();
             mostrarAviso(null);
         } else {
-            mostrarAviso('No pudimos registrar la tarea. Intenta de nuevo.');
+            mostrarAviso(await mensajeDeError(response, 'No pudimos registrar la tarea. Intenta de nuevo.'));
         }
     } catch (error) {
         console.error('Error:', error);
@@ -85,46 +84,74 @@ async function addTask() {
     }
 }
 
-async function completeTask(id) {
+async function completeTask(id, el) {
+    if (el.dataset.ocupada) return;
+    el.dataset.ocupada = 'true';
     try {
-        const response = await fetch(`${API_BASE}/${id}/completar`, { method: 'PATCH' });
-        if (response.ok) {
-            const task = await response.json();
-            const el = document.querySelector(`[data-id="${id}"]`);
-            el.classList.add('marcando');
-
-            setTimeout(() => {
-                el.style.opacity = '0';
-                el.style.transform = 'translateX(24px)';
-            }, 380);
-            setTimeout(() => {
-                el.remove();
-                renderTaskItem(completedTasksList, task, true);
-                updateCounters();
-            }, 680);
+        const response = await fetch(`${API_BASE}/${encodeURIComponent(id)}/completar`, { method: 'PATCH' });
+        if (!response.ok) {
+            delete el.dataset.ocupada;
+            await manejarFallo(response, 'No pudimos marcar la tarea.');
+            return;
         }
+        const task = await response.json();
+        el.classList.add('marcando');
+
+        setTimeout(() => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateX(24px)';
+        }, 380);
+        setTimeout(() => {
+            el.remove();
+            renderTaskItem(completedTasksList, task, true);
+            updateCounters();
+        }, 680);
     } catch (error) {
+        delete el.dataset.ocupada;
         console.error('Error:', error);
         mostrarAviso(SIN_CONEXION);
     }
 }
 
-async function deleteTask(id) {
+async function deleteTask(id, el) {
+    if (el.dataset.ocupada) return;
+    el.dataset.ocupada = 'true';
     try {
-        const response = await fetch(`${API_BASE}/${id}`, { method: 'DELETE' });
-        if (response.ok) {
-            const el = document.querySelector(`[data-id="${id}"]`);
-            el.style.opacity = '0';
-            el.style.transform = 'scale(0.94)';
-
-            setTimeout(() => {
-                el.remove();
-                updateCounters();
-            }, 300);
+        const response = await fetch(`${API_BASE}/${encodeURIComponent(id)}`, { method: 'DELETE' });
+        if (!response.ok) {
+            delete el.dataset.ocupada;
+            await manejarFallo(response, 'No pudimos eliminar la tarea.');
+            return;
         }
+        el.style.opacity = '0';
+        el.style.transform = 'scale(0.94)';
+
+        setTimeout(() => {
+            el.remove();
+            updateCounters();
+        }, 300);
     } catch (error) {
+        delete el.dataset.ocupada;
         console.error('Error:', error);
         mostrarAviso(SIN_CONEXION);
+    }
+}
+
+// Si la tarea ya no existe (otra pestaña la borró), se recarga la lista para no mostrar datos viejos
+async function manejarFallo(response, porDefecto) {
+    const mensaje = await mensajeDeError(response, porDefecto);
+    if (response.status === 404) {
+        await loadTasks();
+    }
+    mostrarAviso(mensaje);
+}
+
+async function mensajeDeError(response, porDefecto) {
+    try {
+        const cuerpo = await response.json();
+        return typeof cuerpo.detail === 'string' ? cuerpo.detail : porDefecto;
+    } catch {
+        return porDefecto;
     }
 }
 
@@ -149,8 +176,8 @@ function renderTaskItem(list, task, isCompleted) {
     // El título lo escribe el usuario: va como texto, nunca como HTML.
     li.querySelector('.task-title').textContent = task.titulo;
     li.querySelectorAll('button[title]').forEach(btn => btn.setAttribute('aria-label', `${btn.title}: ${task.titulo}`));
-    li.querySelector('.btn-complete')?.addEventListener('click', () => completeTask(task.id));
-    li.querySelector('.btn-delete').addEventListener('click', () => deleteTask(task.id));
+    li.querySelector('.btn-complete')?.addEventListener('click', () => completeTask(task.id, li));
+    li.querySelector('.btn-delete').addEventListener('click', () => deleteTask(task.id, li));
 
     list.prepend(li);
 }
