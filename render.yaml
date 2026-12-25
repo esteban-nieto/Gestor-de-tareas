@@ -1,4 +1,4 @@
-# Despliegue de prueba en Render (plan gratis). La base SQLite vive en /tmp y se reinicia con cada arranque.
+# Despliegue de prueba en Render (plan gratis). Las tareas viven en memoria y se pierden con cada reinicio.
 services:
   - type: web
     name: gestor-de-tareas

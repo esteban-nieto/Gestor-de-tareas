@@ -2,10 +2,12 @@ package com.tareas.adapter.in.web;
 
 import com.tareas.application.port.in.InputPort;
 import com.tareas.domain.model.Tarea;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/tareas")
@@ -16,9 +18,9 @@ public class TareaController {
         this.inputPort = inputPort;
     }
 
-    @PostMapping
-    public Tarea crear(@RequestBody Map<String, String> body) {
-        return inputPort.crearTarea(body.get("titulo"));
+    @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Tarea> crear(@RequestBody CrearTareaRequest body) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(inputPort.crearTarea(body.titulo()));
     }
 
     @GetMapping
@@ -37,7 +39,8 @@ public class TareaController {
     }
 
     @DeleteMapping("/{id}")
-    public Map<String, Boolean> eliminar(@PathVariable String id) {
-        return Map.of("eliminado", inputPort.eliminarTarea(id));
+    public ResponseEntity<Void> eliminar(@PathVariable String id) {
+        inputPort.eliminarTarea(id);
+        return ResponseEntity.noContent().build();
     }
 }

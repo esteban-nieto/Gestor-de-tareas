@@ -9,5 +9,5 @@ public interface InputPort {
     List<Tarea> listarTareas();
     List<Tarea> listarPendientes();
     Tarea completarTarea(String id);
-    boolean eliminarTarea(String id);
+    void eliminarTarea(String id);
 }

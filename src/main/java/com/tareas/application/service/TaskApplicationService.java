@@ -50,7 +50,7 @@ public class TaskApplicationService implements InputPort {
     }
 
     @Override
-    public boolean eliminarTarea(String id) {
-        return eliminarTareaUseCase.ejecutar(id);
+    public void eliminarTarea(String id) {
+        eliminarTareaUseCase.ejecutar(id);
     }
 }
