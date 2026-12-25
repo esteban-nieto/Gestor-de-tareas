@@ -2,6 +2,7 @@ package com.tareas.adapter.in.web;
 
 import com.tareas.application.port.in.InputPort;
 import com.tareas.domain.model.Tarea;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -37,7 +38,8 @@ public class TareaController {
     }
 
     @DeleteMapping("/{id}")
-    public Map<String, Boolean> eliminar(@PathVariable String id) {
-        return Map.of("eliminado", inputPort.eliminarTarea(id));
+    public ResponseEntity<Void> eliminar(@PathVariable String id) {
+        inputPort.eliminarTarea(id);
+        return ResponseEntity.noContent().build();
     }
 }
