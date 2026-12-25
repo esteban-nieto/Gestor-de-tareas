@@ -10,8 +10,11 @@ public class TareaDomainService {
         if (tarea == null) {
             throw new ValidationException("La tarea no puede ser null");
         }
-        if (tarea.getTitulo() == null || tarea.getTitulo().trim().isEmpty()) {
+        if (tarea.getTitulo() == null || tarea.getTitulo().isBlank()) {
             throw new ValidationException("El titulo no puede estar vacio");
+        }
+        if (tarea.getTitulo().length() > Tarea.TITULO_MAXIMO) {
+            throw new ValidationException("El titulo no puede superar " + Tarea.TITULO_MAXIMO + " caracteres");
         }
     }
 }

@@ -1,35 +1,50 @@
 package com.tareas.domain.model;
 
-import java.time.LocalDateTime;
+import com.tareas.domain.exception.ValidationException;
+
+import java.time.Instant;
+import java.util.Objects;
 import java.util.UUID;
 
 public class Tarea {
+    public static final int TITULO_MAXIMO = 200;
+
     private final String id;
-    private String titulo;
-    private boolean completada;
-    private final LocalDateTime fechaCreacion;
+    private final String titulo;
+    private volatile boolean completada;
+    private final Instant fechaCreacion;
 
     public Tarea(String titulo) {
-        if (titulo == null || titulo.trim().isEmpty()) {
-            throw new IllegalArgumentException("El titulo no puede estar vacio");
-        }
-        this.id = java.util.UUID.randomUUID().toString();
-        this.titulo = titulo;
-        this.completada = false;
-        this.fechaCreacion = LocalDateTime.now();
+        this(UUID.randomUUID().toString(), titulo, false, Instant.now());
     }
 
-    public Tarea(String id, String titulo, boolean completada, LocalDateTime fechaCreacion) {
+    public Tarea(String id, String titulo, boolean completada, Instant fechaCreacion) {
+        if (id == null || id.isBlank()) {
+            throw new ValidationException("La tarea necesita un id");
+        }
         this.id = id;
-        this.titulo = titulo;
+        this.titulo = normalizarTitulo(titulo);
         this.completada = completada;
-        this.fechaCreacion = fechaCreacion;
+        this.fechaCreacion = Objects.requireNonNull(fechaCreacion, "fechaCreacion");
+    }
+
+    private static String normalizarTitulo(String titulo) {
+        if (titulo == null || titulo.isBlank()) {
+            throw new ValidationException("El titulo no puede estar vacio");
+        }
+        String limpio = titulo.strip();
+        if (limpio.length() > TITULO_MAXIMO) {
+            throw new ValidationException("El titulo no puede superar " + TITULO_MAXIMO + " caracteres");
+        }
+        if (limpio.chars().anyMatch(Character::isISOControl)) {
+            throw new ValidationException("El titulo no puede tener saltos de linea ni caracteres de control");
+        }
+        return limpio;
     }
 
     public String getId() { return id; }
     public String getTitulo() { return titulo; }
-    public void setTitulo(String titulo) { this.titulo = titulo; }
     public boolean isCompletada() { return completada; }
     public void completar() { this.completada = true; }
-    public LocalDateTime getFechaCreacion() { return fechaCreacion; }
+    public Instant getFechaCreacion() { return fechaCreacion; }
 }
