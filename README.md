@@ -4,7 +4,7 @@
 <p align="center">
   <a href="https://github.com/esteban-nieto/Gestor-de-tareas/actions/workflows/ci.yml"><img src="https://github.com/esteban-nieto/Gestor-de-tareas/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Java%2017-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java 17">
-  <img src="https://img.shields.io/badge/Spring%20Boot%203.3-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot 3.3">
+  <img src="https://img.shields.io/badge/Spring%20Boot%203.5-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot 3.5">
   <img src="https://img.shields.io/badge/Maven-C71A36?style=flat-square&logo=apachemaven&logoColor=white" alt="Maven">
   <img src="https://img.shields.io/badge/JUnit%205-25A162?style=flat-square&logo=junit5&logoColor=white" alt="JUnit 5">
 </p>
@@ -85,7 +85,7 @@ src/main/java/com/tareas/
 
 ## Tecnologías Utilizadas
 - **Java 17**: Lenguaje de programación
-- **Spring Boot 3.3.0**: Framework para crear aplicaciones Java
+- **Spring Boot 3.5**: Framework para crear aplicaciones Java
 - **Maven**: Gestor de dependencias y construcción del proyecto
 - **HTML5/CSS3/JavaScript Vanilla**: Para el frontend web simple
 - **Embedded Tomcat**: Servidor web incluido en Spring Boot
@@ -112,19 +112,20 @@ Los adaptadores traducen entre los puertos y las tecnologías específicas de en
 - Tecnología: REST API con Spring MVC
 - Traduce peticiones HTTP a llamadas al puerto de entrada
 - Endpoints:
-  - `POST /api/tareas` → crear tarea
-  - `GET /api/tareas` → listar todas las tareas
+  - `POST /api/tareas` → crear tarea (`201`; `400` si el título está vacío o pasa de 200 caracteres; `409` al llegar a 500 tareas)
+  - `GET /api/tareas` → listar todas las tareas, en orden de creación
   - `GET /api/tareas/pendientes` → listar pendientes
-  - `PATCH /api/tareas/{id}/completar` → completar tarea
-  - `DELETE /api/tareas/{id}` → eliminar tarea
+  - `PATCH /api/tareas/{id}/completar` → completar tarea (`404` si no existe)
+  - `DELETE /api/tareas/{id}` → eliminar tarea (`204`; `404` si no existe)
+- Los errores se devuelven como `application/problem+json` con el mensaje en `detail`.
 
 **Adaptador de Salida (`adapter.out.memory.InMemoryRepository`):**
-- Tecnología: Almacenamiento en memoria (HashMap)
+- Tecnología: Almacenamiento en memoria (ConcurrentHashMap, seguro con peticiones simultáneas)
 - Implementa el puerto de salida usando estructuras de datos de Java
 - Adecuado para demostración y testing (no persiste entre ejecuciones)
 
-**Frontend Web (`static/index.html`):**
-- Tecnología: HTML, CSS y JavaScript vanilla
+**Frontend Web (`static/index.html` y `static/app.js`):**
+- Tecnología: HTML, CSS y JavaScript vanilla, sin scripts en línea (la app envía una Content-Security-Policy)
 - Comunica con la API REST mediante fetch API
 - Interfaz sencilla para demostrar el funcionamiento completo
 
@@ -158,7 +159,7 @@ Los adaptadores traducen entre los puertos y las tecnologías específicas de en
 
 ## Pruebas
 
-Las pruebas unitarias cubren el modelo de dominio, los casos de uso y el repositorio en memoria. Se ejecutan en cada push con GitHub Actions.
+Las pruebas cubren el modelo de dominio, los casos de uso, el repositorio en memoria (incluido acceso concurrente) y la API REST con MockMvc. Se ejecutan en cada push con GitHub Actions.
 
 ```bash
 mvn verify
